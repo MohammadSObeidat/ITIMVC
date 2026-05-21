@@ -1,0 +1,51 @@
+﻿@model List<DepartmentListVM>
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container">
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-error">
+            @TempData["Error"]
+        </div>
+    }
+    <h1 class="mt-3">Departments</h1>
+    <div class="text-end">
+        <a class="btn btn-primary" asp-controller="Department" asp-action="Create">New Department</a>
+    </div>
+    <div class="p-5">
+        <table class="table table-bordered table-hover">
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Name</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var department in Model)
+                {
+                    <tr>
+                        <td>@department.Id</td>
+                        <td>@department.Name</td>
+                        <td>
+                            <a class="btn btn-warning" asp-controller="Department" asp-action="Edit" asp-route-id="@department.Id">Edit</a>
+                            <form method="post" asp-controller="Department" asp-action="Delete" asp-route-id="@department.Id" onsubmit="return confirm('هل أنت متأكد من الحذف؟');">
+                                <button type="submit" class="btn btn-danger">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
